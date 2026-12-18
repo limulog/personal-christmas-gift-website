@@ -156,87 +156,229 @@ I initially focused on the design, features, and user experience. Hosting became
 
 So, if your project needs a backend, authentication, or a database, don't leave those decisions until the end.
 
-### 📋 A Copyable Prompt for Your Next Project
+## 📋 The Most Important Part: Copy This Prompt!
 
-The following prompt is designed for projects targeting Cloudflare's Free plan.
+If you're planning to build your own website with AI, **don't wait until the end to think about hosting and databases.**
 
-**How to use it:**
+I learned this the hard way.
 
-1. First, describe the website you want to build.
-2. Attach your reference images and other necessary files.
-3. Paste the prompt below into that same first message.
-4. Replace the bracketed description with your own project idea.
+I first built my website, then realized I needed a different architecture to support multiple users, private profiles, persistent data, and cloud hosting.
 
-<details>
-<summary><strong>Click to expand the full prompt</strong></summary>
+To help you avoid the same problem, here's the prompt I wish I'd used from the very beginning.
+
+### How to use it
+
+1. Describe your website idea in your own words.
+2. Attach your drawings, images, references, and any files the AI needs.
+3. Copy the entire prompt below and paste it into your **very first message**.
+4. Replace the website description in the first line with your own idea.
+5. Let the AI explain the architecture before it starts coding.
+
+### 🚀 The Prompt
+
+Copy everything inside this code block:
 
 ```text
-Build [describe your website here: purpose, pages, features, design, language].
+Build [DESCRIBE YOUR WEBSITE HERE: purpose, pages, features, design, and language].
 
-HOSTING (decide this from the start, do not build for Node first):
+IMPORTANT: Read all the requirements below before writing any code.
 
-- Target Cloudflare's FREE plan: one Cloudflare Worker + Workers Static Assets (serve the website from /public, run the Worker only for /api/*) + one D1 database.
-- Do not use paid services or require a credit card.
-- Do NOT use Express, better-sqlite3, or anything that cannot run on Cloudflare Workers.
-- Check the current Cloudflare Free plan limits and make sure the architecture is compatible with them. Do not assume limits are unlimited or permanent.
-- Account for Workers' CPU limits, D1's transaction capabilities, and the fact that Workers do not keep in-memory state between requests.
-- Use secure authentication and session handling compatible with Workers. Do not store passwords in plain text or use an insecure password-hashing shortcut.
-- Use atomic database operations, constraints, and appropriate rate limiting to prevent duplicate actions and abuse.
-- Provide wrangler.toml, a D1 migrations folder, and npm scripts for local development, schema setup, and deployment.
+==================================================
+1. HOSTING AND ARCHITECTURE
+==================================================
 
-USERS (important):
+I want to deploy this project using Cloudflare's FREE plan.
 
-- Many different people will use the same deployed website, and each person must have their OWN private data automatically.
-- I do NOT want to create a separate database or Worker for each person.
-- Each person enters their own ID and PIN/password.
-- The first time an ID is used, create that person's profile automatically.
+Plan the architecture for Cloudflare from the beginning.
+Do NOT build a Node.js application first and try to migrate it later.
+
+Target architecture:
+
+- One Cloudflare Worker for the backend.
+- Cloudflare Workers Static Assets for the frontend.
+- Serve frontend files from /public.
+- Handle backend requests through /api/*.
+- One Cloudflare D1 database for all users.
+- Use only services and features compatible with the current Cloudflare Free plan.
+- Do not require paid services or a credit card.
+
+Technical requirements:
+
+- Do NOT use Express, better-sqlite3, or Node.js packages that cannot run on Cloudflare Workers.
+- Use APIs and libraries compatible with the Workers runtime.
+- Check current Cloudflare Free plan limits before choosing the architecture.
+- Keep CPU usage, database operations, storage, and request volume within the applicable free-tier limits.
+- Do not assume that free-tier limits are unlimited or permanent.
+- Workers do not keep in-memory state between requests. Do not rely on in-memory sessions or persistent server variables.
+- Use secure, signed sessions with appropriate expiration and cookie settings.
+- Use a secure password-hashing method compatible with the Workers runtime and its resource limits. Never store passwords or PINs in plain text.
+- Use database constraints and atomic operations to prevent duplicate or conflicting actions.
+- Provide all required configuration files, including wrangler.toml, D1 migrations, and npm scripts.
+
+==================================================
+2. MULTIPLE USERS AND PRIVATE DATA
+==================================================
+
+This website will be used by many different people.
+
+Every person must have their own private profile and data.
+
+IMPORTANT:
+
+- All users share the same Worker and D1 database.
+- Do NOT create a separate Worker or database for each person.
+- Every user must have a unique user_id.
+- When someone enters a new ID and password/PIN for the first time, automatically create their profile.
 - Returning users must be able to log in and access their existing data.
-- Every user-related data table must have a user_id column.
-- Every database query involving user data must be restricted to the authenticated user's ID.
-- The user_id must come only from a verified server-side session. Never trust a user_id, balance, price, or other sensitive value sent by the browser.
-- One person's actions must never read, change, or delete another person's data.
-- Test user isolation explicitly with at least two different accounts.
-- Never allow ID-only login without a secret.
-- Add a protected admin area using a separate ADMIN_PASSWORD stored as a Cloudflare secret.
+- Require both an ID and a password/PIN. Never allow ID-only login.
+- Every user-related data table must include a user_id column.
+- Every database query involving private user data must be restricted to the authenticated user's ID.
+- Get the user_id only from a verified server-side session.
+- Never trust a user_id, balance, price, or other sensitive value sent directly by the browser.
+- One user's actions must never read, modify, or delete another user's data.
+- Test this explicitly with at least two different user accounts.
 
-DATA SAFETY:
+Security is essential. Treat user isolation as a core requirement, not an optional feature.
 
-- For large numbers, use BigInt on the server where appropriate and store them safely as TEXT in the database.
-- Each one-time action must be redeemable only once per user, even with repeated or simultaneous clicks.
-- Prove this with tests.
-- Never delete or overwrite existing data without explicit confirmation.
-- If the schema changes later, provide a safe migration and a backup step.
+==================================================
+3. ADMIN AREA
+==================================================
 
-HOW TO WORK:
+Create a protected admin area.
 
-- First inspect the requirements and explain the proposed architecture.
-- Identify any technical limitations before writing code.
-- Then build the complete project.
-- Test locally using Wrangler.
-- Test the API, authentication, user isolation, database operations, one-time actions, and data persistence after restarting the local environment.
-- Run a production build and Wrangler deploy --dry-run.
-- Do not claim anything works unless you have tested it.
-- Clearly explain what you could NOT test. You cannot deploy to my personal Cloudflare account on my behalf.
-- Give me a short, step-by-step deployment guide for Windows, including:
-  1. Logging in to Cloudflare.
-  2. Creating the D1 database.
-  3. Applying database migrations.
-  4. Setting required secrets.
-  5. Deploying the website.
-- Include every command in a copyable format.
-- Keep my manual steps to a minimum.
+- Use a separate ADMIN_PASSWORD.
+- Store it as a Cloudflare secret, not in the source code.
+- Never expose admin credentials to the frontend.
+- Only authorized administrators can access administrative features.
+- Clearly document how to configure the admin secret during deployment.
+
+==================================================
+4. DATABASE AND DATA SAFETY
+==================================================
+
+- Use Cloudflare D1.
+- Design the database schema carefully before implementation.
+- Use BigInt on the server for large numbers where appropriate.
+- Store large integer values safely as TEXT in SQLite when necessary.
+- Prevent one-time actions from being redeemed more than once per user.
+- Protect against repeated and simultaneous clicks.
+- Use database constraints and atomic operations to enforce these rules.
+- Write tests proving that duplicate actions cannot happen.
+- Never delete or overwrite existing user data without explicit confirmation.
+- Provide safe database migrations whenever the schema changes.
+- Include backup instructions before important database changes.
+
+==================================================
+5. PROJECT STRUCTURE AND CONFIGURATION
+==================================================
+
+Create a clean and maintainable project structure.
+
+Include:
+
+- Frontend files inside /public.
+- Worker backend code.
+- D1 database schema and migrations.
+- wrangler.toml configuration.
+- package.json with useful scripts.
+- Environment variable and secret configuration instructions.
+- A README with setup, local development, testing, and deployment instructions.
+- A .gitignore that excludes secrets and local-only files.
+
+Keep the code organized and explain the purpose of important files.
+
+==================================================
+6. DEVELOPMENT AND TESTING
+==================================================
+
+Before coding:
+
+1. Inspect my requirements and attached files.
+2. Explain the proposed architecture.
+3. Identify technical limitations and possible problems.
+4. Explain how authentication, user isolation, and database storage will work.
+5. Ask me about anything essential that is unclear.
+
+Then build the project.
+
+Test locally using Wrangler.
+
+At minimum, test:
+
+- Frontend loading.
+- All API endpoints.
+- New user registration.
+- Login and logout.
+- Returning user access.
+- Private data isolation between at least two users.
+- Protection against unauthorized access.
+- Database operations.
+- One-time actions and repeated clicks.
+- Data persistence after restarting the local environment.
+- Production build.
+- Wrangler deployment dry-run.
+
+Do not claim that a feature works unless you have actually tested it.
+
+Clearly report:
+
+- What was tested successfully.
+- What failed.
+- What still needs work.
+- What could not be tested.
+
+You cannot deploy to my personal Cloudflare account on my behalf. Be honest about this limitation.
+
+==================================================
+7. DEPLOYMENT GUIDE FOR WINDOWS
+==================================================
+
+Prepare a simple, beginner-friendly deployment guide for Windows.
+
+Include copyable commands for:
+
+1. Installing or checking the required tools.
+2. Logging in to Cloudflare.
+3. Creating the D1 database.
+4. Configuring the database binding.
+5. Applying database migrations.
+6. Setting required Cloudflare secrets.
+7. Deploying the website.
+8. Getting the public HTTPS URL.
+9. Testing the deployed website.
+
+Explain exactly where I need to run each command.
+
+Keep my manual steps to a minimum.
+
+==================================================
+FINAL INSTRUCTIONS
+==================================================
+
+- Preserve all the features and design requirements I described.
+- Do not silently remove features to make deployment easier.
+- Do not use incompatible technologies.
+- Do not create unnecessary complexity.
+- Do not overwrite existing files or data without asking.
+- Explain important technical decisions in beginner-friendly language.
+- If something is impossible within Cloudflare's Free plan, tell me before implementing it and suggest the closest compatible alternative.
+- Build the project so it can be maintained and improved later.
+
+Start by explaining the architecture. Do not start coding until the plan is clear.
 ```
 
-</details>
+### ⚠️ Before You Start
 
-**A few important things to understand:**
+A few things worth remembering:
 
-- **One database for everyone:** All users share one D1 database, but their records are separated using `user_id`. You don't need a separate database for every person.
-- **An ID is not a password:** Users need both an ID and a secret PIN/password. Otherwise, someone who guesses another person's ID could access their profile.
-- **Deployment still requires your account:** The AI can prepare the project and provide the commands, but you must run the deployment steps using your own Cloudflare account.
-- **Free doesn't mean unlimited:** Cloudflare's plan limits and policies can change. Check the current allowances before deploying.
+- **One database, many users:** Everyone shares one D1 database, but each person's records are separated using their own `user_id`.
+- **Protect user accounts:** An ID alone isn't enough. Each person needs their own password or PIN.
+- **Free-tier limitations:** Cloudflare's free allowances can change. Ask the AI to check current limits instead of assuming everything will be free forever.
+- **Deployment:** The AI can prepare the files and commands, but you'll still need to deploy the project using your own Cloudflare account.
 
-**My biggest takeaway:** Tell your AI where the project needs to run before it starts writing code. It can save you from major architectural changes later.
+**One final tip:** The more clearly you describe your idea and attach your references at the beginning, the less guessing the AI has to do.
+
+I wish I'd known this before building my first version. 🍋
 
 ---
 
