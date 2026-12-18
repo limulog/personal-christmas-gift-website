@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LimuLog Settings</title>
+<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/admin.css">
+</head><body>
+<div class="stars-bg"></div><div id="toast" class="toast" role="status"></div>
+<main class="adm">
+  <h1 class="pixel-h big">LimuLog Settings</h1>
+  <section class="a-card" id="loginBox" hidden>
+    <h2 class="pixel-h">Owner login</h2>
+    <p id="loginNote" class="small"></p>
+    <input id="pw" type="password" placeholder="Admin password" autocomplete="current-password">
+    <button class="btn" id="loginBtn" type="button">Log in</button>
+  </section>
+
+  <div id="panel" hidden>
+    <div class="a-row"><a class="btn-back" href="/">&lsaquo; Site</a><button class="btn btn-ghost" id="logoutBtn" type="button">Log out</button></div>
+
+    <section class="a-card"><h2 class="pixel-h">Balances</h2>
+      <table class="kv"><tr><td>Remaining digital kisses</td><td id="sBal"></td></tr>
+      <tr><td>Reserved for real life</td><td id="sRes"></td></tr>
+      <tr><td>Total kisses given</td><td id="sGiven"></td></tr></table></section>
+
+    <section class="a-card"><h2 class="pixel-h">Kiss costs</h2>
+      <p class="small">Whole numbers only. Changes apply to anything not redeemed yet.</p>
+      <div id="costForm"></div>
+      <label class="lbl">Initial balance <span class="small" id="initNote"></span></label>
+      <input id="initBal" inputmode="numeric">
+      <p class="econ" id="econ"></p>
+      <label class="lbl" for="destJson">Adventure destinations <span class="small">(JSON list: id, name, lat, lng, reward, description. Rewards are part of the total above.)</span></label>
+      <textarea id="destJson" rows="10" spellcheck="false"></textarea>
+      <label class="lbl" for="entPw">New entrance password <span class="small">(digits only, e.g. 10022026. Leave empty to keep the current one.)</span></label>
+      <input id="entPw" inputmode="numeric" autocomplete="off" placeholder="unchanged">
+      <button class="btn" id="saveCosts" type="button">Save settings</button></section>
+
+    <section class="a-card"><h2 class="pixel-h">Secret letter</h2>
+      <label class="lbl" for="lTitle">Title</label><input id="lTitle" maxlength="120">
+      <label class="lbl" for="lBody">Letter</label><textarea id="lBody" rows="12" maxlength="8000"></textarea>
+      <button class="btn" id="saveLetter" type="button">Save letter</button></section>
+
+    <section class="a-card"><h2 class="pixel-h">Redeemed features</h2><div id="redeemed"></div></section>
+    <section class="a-card"><h2 class="pixel-h">Real-life kisses</h2><div id="reserved"></div>
+      <button class="btn btn-ghost" id="giveOne" type="button">Mark 1 real-life kiss as given</button></section>
+    <section class="a-card"><h2 class="pixel-h">Transaction history</h2><div class="scroll"><table class="tx" id="txTable"></table></div></section>
+
+    <section class="a-card danger"><h2 class="pixel-h">Danger zone</h2>
+      <p class="small">Reset puts the balance back to the initial amount and clears all history and redemptions. The letter is kept.</p>
+      <input id="rPw" type="password" placeholder="Admin password again">
+      <input id="rWord" placeholder='Type RESET to confirm'>
+      <button class="btn" id="resetBtn" type="button">Reset everything</button></section>
+  </div>
+</main>
+<script src="/js/admin.js"></script>
+</body></html>

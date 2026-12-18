@@ -1,0 +1,3 @@
+# Only needed for local testing with `npm run cf:dev` (copy to .dev.vars). Never commit .dev.vars.
+ADMIN_PASSWORD=choose-a-password
+APP_SECRET=any-long-random-text

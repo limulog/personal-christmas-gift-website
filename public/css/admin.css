@@ -1,0 +1,17 @@
+.adm{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:18px 14px 60px}
+.a-card{background:var(--cream);border:3px solid var(--plum);border-radius:12px;padding:14px;margin:14px 0;box-shadow:0 5px 0 var(--plum-d)}
+.a-card .pixel-h{font-size:14px;margin-bottom:10px}
+.a-card input,.a-card textarea{display:block;width:100%;font:inherit;font-weight:600;padding:10px;border:3px solid var(--lav);border-radius:8px;background:#fff;color:var(--ink);margin:4px 0 10px}
+.a-card textarea{resize:vertical;font-family:var(--f-body)}
+.a-row{display:flex;justify-content:space-between;align-items:center}
+.lbl{display:block;font-weight:800;font-size:14px;margin-top:6px}
+.small{font-size:13px;color:var(--plum);margin:0 0 8px}
+.kv{width:100%;border-collapse:collapse}.kv td{padding:5px 0;border-bottom:1px dotted var(--lav);word-break:break-all}.kv td:last-child{font-family:var(--f-num);font-size:20px;text-align:right}
+.scroll{max-height:340px;overflow:auto}
+.tx{width:100%;border-collapse:collapse;font-size:12px}.tx th,.tx td{padding:4px 6px;border-bottom:1px solid var(--lav);text-align:left;word-break:break-all}
+.cost-row{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;align-items:center}
+.cost-row label{font-weight:800;font-size:14px}
+.danger{border-color:#c2527a;box-shadow:0 5px 0 #8c3556}
+.chipdone{display:inline-block;background:var(--mint);border:2px solid #6bbf8d;border-radius:8px;padding:2px 8px;margin:2px 4px 2px 0;font-size:13px}
+.chipopen{background:#fff;border-color:var(--lav)}
+.econ{font-weight:800;font-size:13px;margin:0 0 10px}

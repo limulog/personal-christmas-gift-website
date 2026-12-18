@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#cfe3ff">
+  <title>LimuLog</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 10' shape-rendering='crispEdges'%3E%3Cpath fill='%23b6457a' d='M2 0h3v1H2zM6 0h3v1H6zM1 1h1v1H1zM5 1h1v1H5zM9 1h1v1H9zM0 2h1v3H0zM10 2h1v3h-1zM1 5h1v1H1zM9 5h1v1H9zM2 6h1v1H2zM8 6h1v1H8zM3 7h1v1H3zM7 7h1v1H7zM4 8h1v1H4zM6 8h1v1H6zM5 9h1v1H5z'/%3E%3Cpath fill='%23ff8fb8' d='M2 1h3v1H2zM6 1h3v1H6zM1 2h9v3H1zM2 5h7v1H2zM3 6h5v1H3zM4 7h3v1H4zM5 8h1v1H5z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="stars-bg" aria-hidden="true"></div>
+<div id="fx" class="fx-layer" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- Secret-date entrance -->
+<div id="gate" class="overlay-screen" hidden>
+  <div class="snow" data-snow="16"></div>
+  <form class="gate-card frame" id="gateForm" autocomplete="off">
+    <div class="gate-lock" aria-hidden="true"></div>
+    <h1 class="pixel-h">Our Secret Date</h1>
+    <p class="gate-sub">Type the day it all began to come in.</p>
+    <label class="sr-only" for="gateInput">Our secret date</label>
+    <input id="gateInput" class="gate-input" inputmode="numeric" autocomplete="off" placeholder="DD / MM / YYYY" maxlength="20">
+    <p class="gate-err" id="gateErr" role="alert"></p>
+    <button class="btn" id="gateBtn" type="submit">Unlock</button>
+  </form>
+</div>
+
+<!-- Christmas welcome -->
+<div id="welcome" class="overlay-screen welcome" hidden>
+  <div class="snow" data-snow="34"></div>
+  <div class="twinkles" id="wTwinkles" aria-hidden="true"></div>
+  <div class="welcome-fx" id="wFx" aria-hidden="true"></div>
+  <div class="welcome-scroll">
+    <div class="welcome-inner">
+      <h1 class="pixel-h welcome-title" id="wTitle"></h1>
+      <p class="welcome-sub" id="wSub"></p>
+      <div class="welcome-chars"><img src="/assets/characters/berry_and_limu.png" width="720" height="459" alt="Berry and Limu side by side in their sweaters"></div>
+      <article class="welcome-letter">
+        <h2 id="wLetterTitle"></h2>
+        <div id="wLetterBody"></div>
+      </article>
+      <button class="btn welcome-btn" id="wBtn" type="button"></button>
+    </div>
+  </div>
+</div>
+
+<div id="app" hidden>
+
+  <!-- ====================== HOME ====================== -->
+  <section class="view" id="view-home" data-route="home">
+    <div class="hero" id="hero" role="button" tabindex="0" aria-label="Berry and Limu. Tap for another kiss.">
+      <img class="hero-img" id="heroImg" src="/assets/scenes/home_hero.jpg" width="1080" height="1372" alt="Berry in his navy sweater and Limu in her yellow sweater, standing together on a pastel platform">
+      <div class="hero-fx" id="heroFx"></div>
+    </div>
+
+    <div class="counter-wrap">
+      <div class="counter-panel">
+        <div class="counter-num js-balance" id="homeCounter" aria-live="polite">…</div>
+        <div class="counter-tab">KISS COUNTER</div>
+      </div>
+      <p class="tagline">One trillion trillion kisses? Still not enough.</p>
+      <div class="stat-row">
+        <div class="stat"><span class="stat-label">Real-life kisses owed</span><span class="stat-num js-owed">0</span></div>
+        <div class="stat"><span class="stat-label">Activities completed</span><span class="stat-num js-done">0 / 8</span></div>
+      </div>
+    </div>
+
+    <h2 class="pixel-h cards-title">Where to, sunshine?</h2>
+    <nav class="cards" aria-label="Sections">
+      <a class="card" href="#/missing-you" data-card="missing_you">
+        <span class="card-img"><img src="/assets/scenes/maze_art.jpg" alt="" loading="lazy" style="object-position:50% 55%"></span>
+        <span class="card-name">Missing You</span><span class="card-sub">Find your way back</span><span class="card-tag" data-tag="missing_you"></span>
+      </a>
+      <a class="card" href="#/cooking" data-card="cooking">
+        <span class="card-img"><img src="/assets/scenes/cooking.jpg" alt="" loading="lazy" style="object-position:50% 45%"></span>
+        <span class="card-name">Cooking Together</span><span class="card-sub">Pasta for two</span><span class="card-tag" data-tag="cooking"></span>
+      </a>
+      <a class="card" href="#/hug" data-card="hug">
+        <span class="card-img"><img src="/assets/scenes/hug.jpg" alt="" loading="lazy"></span>
+        <span class="card-name">Hug Me</span><span class="card-sub">Come here</span><span class="card-tag" data-tag="hug"></span>
+      </a>
+      <a class="card" href="#/goodnight" data-card="goodnight">
+        <span class="card-img"><img src="/assets/scenes/goodnight.jpg" alt="" loading="lazy" style="object-position:50% 40%"></span>
+        <span class="card-name">Goodnight</span><span class="card-sub">Sweet dreams</span><span class="card-tag" data-tag="goodnight"></span>
+      </a>
+      <a class="card" href="#/letter" data-card="letter">
+        <span class="card-img"><img src="/assets/scenes/letter.jpg" alt="" loading="lazy" style="object-position:50% 60%"></span>
+        <span class="card-name">Secret Letter</span><span class="card-sub">Psst... for you</span><span class="card-tag" data-tag="letter"></span>
+      </a>
+      <a class="card" href="#/talk" data-card="talk">
+        <span class="card-img card-img-cut"><img src="/assets/characters/berry_and_limu.png" alt="" loading="lazy"></span>
+        <span class="card-name">Let's Talk</span><span class="card-sub">Just one more call</span><span class="card-tag" data-tag="talk"></span>
+      </a>
+      <a class="card" href="#/real-life" data-card="real_life">
+        <span class="card-img"><img class="pixelated" src="/assets/scenes/cozyhome.png" alt="" loading="lazy" style="object-position:50% 68%"></span>
+        <span class="card-name">Real-Life Kisses</span><span class="card-sub">Saved for us</span><span class="card-tag" data-tag="real_life"></span>
+      </a>
+      <a class="card" href="#/adventure" data-card="adventure">
+        <span class="card-img"><img class="pixelated" src="/assets/scenes/la_adventure.jpg" alt="" loading="lazy" style="object-position:50% 20%"></span>
+        <span class="card-name">Our Little Adventure</span><span class="card-sub">Los Angeles, someday</span><span class="card-tag" data-tag="adventure"></span>
+      </a>
+    </nav>
+    <p class="foot">Made with love, for Berry.</p>
+    <p class="foot-link"><button class="link-btn" id="replayWelcome" type="button">Read the Christmas letter again</button></p>
+  </section>
+
+  <!-- ====================== MISSING YOU ====================== -->
+  <section class="view" id="view-missing-you" data-route="missing-you" hidden>
+    <header class="topbar"><a class="btn-back" href="#/">&lsaquo; Back</a><div class="chip"><span class="chip-label">Kisses left</span><span class="chip-val js-balance">…</span></div></header>
+    <h1 class="pixel-h big">Missing You?</h1>
+    <p class="subtitle">Find your way back to me.</p>
+
+    <div class="maze-heads">
+      <div class="maze-who"><img src="/assets/characters/berry_maze.png" alt="Berry" width="56"><span>Berry</span></div>
+      <div class="maze-dots" aria-hidden="true"></div>
+      <div class="maze-who"><img src="/assets/characters/limu_maze.png" alt="Limu" width="56"><span>Limu</span></div>
+    </div>
+
+    <div class="maze-banner" id="mazeBanner" hidden></div>
+    <div class="maze-board" id="mazeBoard">
+      <canvas id="mazeCanvas" aria-label="Maze. Use the arrow keys, WASD, swipe, or the buttons to move Berry to Limu." tabindex="0"></canvas>
+      <div class="maze-win" id="mazeWin" hidden>
+        <div class="maze-win-inner">
+          <div class="maze-win-fx" id="mazeWinFx"></div>
+          <div class="maze-win-pair"><img src="/assets/characters/berry_maze.png" alt=""><img src="/assets/characters/limu_maze.png" alt=""></div>
+          <h2 class="pixel-h">You found your way back to me!</h2>
+          <p class="maze-reward" id="mazeReward"></p>
+          <button class="btn btn-ghost" id="mazeAgain" type="button">Play again for fun</button>
+        </div>
+      </div>
+    </div>
+    <div class="maze-hud"><span id="mazeSteps">Steps: 0</span><span class="cost-line" id="mazeCost"></span></div>
+
+    <div class="dpad" id="dpad" aria-label="Move controls">
+      <button type="button" class="dp up" data-dir="up" aria-label="Up">&#9650;</button>
+      <button type="button" class="dp left" data-dir="left" aria-label="Left">&#9664;</button>
+      <button type="button" class="dp right" data-dir="right" aria-label="Right">&#9654;</button>
+      <button type="button" class="dp down" data-dir="down" aria-label="Down">&#9660;</button>
+    </div>
+    <p class="hint">Arrow keys or WASD on a computer. Swipe on the maze or use the buttons on your phone.</p>
+  </section>
+
+  <!-- ====================== COOKING ====================== -->
+  <section class="view" id="view-cooking" data-route="cooking" hidden>
+    <header class="topbar"><a class="btn-back" href="#/">&lsaquo; Back</a><div class="chip"><span class="chip-label">Kisses left</span><span class="chip-val js-balance">…</span></div></header>
+    <h1 class="pixel-h big">Cooking With My Favorite Chef</h1>
+    <p class="subtitle" id="cookSub">Drag every ingredient into the pot.</p>
+
+    <div id="cookGame">
+      <div class="progress" aria-label="Ingredients added"><div class="progress-fill" id="cookBar"></div><span class="progress-text" id="cookCount">0 / 10</span></div>
+      <div class="pot-zone" id="potZone">
+        <div class="pot-say" id="potSay" aria-live="polite">Feed me!</div>
+        <div class="pot-fx" id="potFx"></div>
+        <div class="pot-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <svg class="pot-svg" viewBox="0 0 240 180" aria-hidden="true">
+          <path d="M44 76 C20 76 14 104 40 108" fill="none" stroke="#5b3f87" stroke-width="7" stroke-linecap="round"/>
+          <path d="M196 76 C220 76 226 104 200 108" fill="none" stroke="#5b3f87" stroke-width="7" stroke-linecap="round"/>
+          <path d="M36 70 H204 V128 a42 42 0 0 1 -42 42 H78 a42 42 0 0 1 -42 -42 Z" fill="#c9c2e8" stroke="#5b3f87" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M52 86 V126" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+          <ellipse cx="120" cy="70" rx="86" ry="17" fill="#8b7fb8" stroke="#5b3f87" stroke-width="6"/>
+          <ellipse id="potSoup" cx="120" cy="71" rx="76" ry="11" fill="#bfe4ff"/>
+          <circle cx="96" cy="124" r="5" fill="#5b3f87"/><circle cx="144" cy="124" r="5" fill="#5b3f87"/>
+          <path d="M108 138 q12 11 24 0" fill="none" stroke="#5b3f87" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="84" cy="136" rx="8" ry="5" fill="#ff9dbd" opacity=".8"/><ellipse cx="156" cy="136" rx="8" ry="5" fill="#ff9dbd" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="tray" id="tray" role="list" aria-label="Ingredients"></div>
+      <p class="hint">Drag with your finger or mouse. (Or tap an ingredient and press Enter.)</p>
+    </div>
+
+    <div id="cookReveal" hidden>
+      <div class="scene frame" id="cookScene">
+        <img class="scene-img" id="cookImg" src="/assets/scenes/cooking.jpg" width="1222" height="2047" alt="Berry in a chef hat stirring pasta while Limu leans in to kiss his cheek">
+        <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="scene-fx" id="cookFx"></div>
+      </div>
+      <p class="bubble">Chef, your food is cute. But you're cuter.</p>
+    </div>
+
+    <div class="action-box">
+      <p class="msg" id="cookMsg" aria-live="polite"></p>
+      <button class="btn again" id="cookAgain" type="button" hidden>Cook Again</button>
+      <p class="cost-line" id="cookCost"></p>
+    </div>
+  </section>
+
+  <!-- ====================== HUG ====================== -->
+  <section class="view" id="view-hug" data-route="hug" hidden>
+    <header class="topbar"><a class="btn-back" href="#/">&lsaquo; Back</a><div class="chip"><span class="chip-label">Kisses left</span><span class="chip-val js-balance">…</span></div></header>
+    <h1 class="pixel-h big">Need a Hug?</h1>
+    <p class="subtitle">Come here. I've got you.</p>
+    <div class="scene frame square" id="hugScene">
+      <img class="scene-img" id="hugImg" src="/assets/scenes/hug.jpg" width="1200" height="1200" alt="Berry and Limu hugging tightly">
+      <div class="scene-fx" id="hugFx"></div>
+    </div>
+    <div class="action-box">
+      <p class="msg" id="hugMsg" aria-live="polite"></p>
+      <button class="btn hold-btn" id="hugBtn" type="button"><span class="hold-fill" id="hugFill"></span><span class="hold-label" id="hugLabel">Hold to Give Me a Hug</span></button>
+      <p class="cost-line" id="hugCost"></p>
+    </div>
+  </section>
+
+  <!-- ====================== GOODNIGHT ====================== -->
+  <section class="view" id="view-goodnight" data-route="goodnight" hidden>
+    <header class="topbar"><a class="btn-back" href="#/">&lsaquo; Back</a><div class="chip"><span class="chip-label">Kisses left</span><span class="chip-val js-balance">…</span></div></header>
+    <h1 class="pixel-h big">Goodnight, My Love</h1>
+    <p class="subtitle">One last little kiss before you sleep.</p>
+    <div class="scene frame night" id="nightScene">
+      <img class="scene-img" id="nightImg" src="/assets/scenes/goodnight.jpg" width="1200" height="1502" alt="Berry and Limu sleeping together in a cozy bed under the moonlight">
+      <div class="moonlight" aria-hidden="true"></div>
+      <div class="lamp-glow" aria-hidden="true"></div>
+      <div class="win-stars" id="winStars" aria-hidden="true"></div>
+      <div class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></div>
+      <div class="dim" id="nightDim" aria-hidden="true"></div>
+      <div class="scene-fx" id="nightFx"></div>
+    </div>
+    <div class="action-box">
+      <p class="msg" id="nightMsg" aria-live="polite"></p>
+      <button class="btn" id="nightBtn" type="button">Goodnight Kiss</button>
+      <p class="cost-line" id="nightCost"></p>
+    </div>
+  </section>
+
+  <!-- ====================== LETTER ====================== -->
+  <section class="view" id="view-letter" data-route="letter" hidden>
+    <header class="topbar"><a class="btn-back" href="#/">&lsaquo; Back</a><div class="chip"><span class="chip-label">Kisses left</span><span class="chip-val js-balance">…</span></div></header>
+    <h1 class="pixel-h big">A Little Letter For You</h1>
+    <p class="subtitle">Something I've been wanting to tell you...</p>
+    <div class="scene frame square" id="letterScene">
+      <img class="scene-img" src="/assets/scenes/letter.jpg" width="1200" height="1200" alt="Berry and Limu sitting at a desk with a letter and an envelope">
+      <div class="scene-fx" id="letterFx"></div>
+    </div>
+    <div class="action-box">
+      <button class="envelope" id="envelope" type="button" aria-label="Open the envelope">
+        <span class="env-back"></span>
+        <span class="env-paper"><i></i><i></i><i></i></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal"></span>
+      </button>
+      <p class="msg" id="letterMsg" aria-live="polite">Tap the envelope.</p>
+      <p class="cost-line" id="letterCost"></p>
+    </div>
+  </section>
+
+  <!-- ====================== TALK ====================== -->
+  <section class="view" id="view-talk" data-route="talk" hidden>
+    <header class="topbar"><a class="btn-back" href="#/">&lsaquo; Back</a><div class="chip"><span class="chip-label">Kisses left</span><span class="chip-val js-balance">…</span></div></header>
+    <h1 class="pixel-h big">Just One More Call</h1>
+    <p class="subtitle">Distance is just a screen between us.</p>
+    <div class="phone" id="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="call-top"><span class="live-dot" id="liveDot"></span><span id="callName">Berry &amp; Limu</span><span class="call-time" id="callTime">00:00</span></div>
+        <div class="call-stage" id="talkStage">
+          <img src="/assets/characters/berry_and_limu.png" width="720" height="459" alt="Berry and Limu side by side in their sweaters">
+          <div class="ring-wrap" id="ringWrap"><i></i><i></i><i></i></div>
+          <div class="scene-fx" id="talkFx"></div>
+        </div>
+        <div class="call-status" id="callStatus">Berry is calling...</div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="notif" id="notif" hidden><span class="notif-dot"></span><span>Incoming call: Berry</span></div>
+      </div>
+    </div>
+    <div class="action-box">
+      <button class="btn call-btn" id="talkBtn" type="button">Answer the Call</button>
+      <p class="cost-line" id="talkCost"></p>
+    </div>
+  </section>
+
+  <!-- ====================== REAL LIFE ====================== -->
+  <section class="view" id="view-real-life" data-route="real-life" hidden>
+    <header class="topbar"><a class="btn-back" href="#/">&lsaquo; Back</a><div class="chip"><span class="chip-label">Kisses left</span><span class="chip-val js-balance">…</span></div></header>
+    <h1 class="pixel-h big">100 Kisses for Real Life</h1>
+    <p class="subtitle">These aren't digital. These are for when we're together.</p>
+    <div class="ticket" id="ticket">
+      <div class="ticket-img"><img class="pixelated" src="\assets\scenes\cozyhome.png" width="1080" height="1920" alt="Berry and Limu holding hands with their suitcases in Los Angeles" style="object-position:50% 66%"><div class="scene-fx" id="realFx"></div></div>
+      <div class="ticket-cut" aria-hidden="true"></div>
+      <div class="ticket-body">
+        <div class="ticket-big" id="realBig">100 REAL-LIFE KISSES</div>
+      </div>
+    </div>
+
+    <div class="jar" id="jar" hidden>
+      <div class="jar-top">
+        <div><span class="jar-label">Still owed to you</span><span class="jar-num js-owed">0</span></div>
+        <div class="jar-side"><span>Given: <b id="jarGiven">0</b></span><span>Saved: <b id="jarSaved">0</b></span></div>
+      </div>
+      <div class="heart-grid" id="heartGrid" aria-hidden="true"></div>
+      <p class="jar-done" id="jarDone" hidden>Every single one was delivered. I love you.</p>
+    </div>
+
+    <div class="action-box">
+      <p class="msg" id="realMsg" aria-live="polite"></p>
+      <button class="btn" id="realBtn" type="button">Save My 100 Kisses</button>
+      <p class="cost-line" id="realCost"></p>
+      <details class="owner" id="owner" hidden>
+        <summary>Berry's corner</summary>
+        <p class="small-note">Only Berry can tick one off, with his owner password.</p>
+        <input id="ownerPw" type="password" placeholder="Owner password" autocomplete="off">
+        <button class="btn btn-ghost" id="ownerBtn" type="button">A real kiss was delivered</button>
+      </details>
+    </div>
+  </section>
+
+  <!-- ====================== ADVENTURE ====================== -->
+  <section class="view" id="view-adventure" data-route="adventure" hidden>
+    <header class="topbar"><a class="btn-back" href="#/">&lsaquo; Back</a><div class="chip"><span class="chip-label">Kisses left</span><span class="chip-val js-balance">…</span></div></header>
+    <h1 class="pixel-h big">Our Little Adventure</h1>
+    <p class="subtitle">One day, all our little adventures will be real.</p>
+
+    <div class="globe-card frame">
+      <div class="globe-wrap" id="globeWrap" aria-label="A rotating globe. Tap a heart to choose a destination."></div>
+      <div class="globe-fallback" id="globeFallback" hidden>The 3D globe could not start on this device, but you can still pick a destination below.</div>
+      <p class="globe-hint">Drag the world around. Tap a heart to choose where to go.</p>
+    </div>
+
+    <div class="dest-panel" id="destPanel">
+      <p class="dest-empty" id="destEmpty">Where shall we go first?</p>
+      <div class="dest-info" id="destInfo" hidden>
+        <h2 class="pixel-h" id="destName"></h2>
+        <p class="dest-desc" id="destDesc"></p>
+        <p class="dest-msg" id="destMsg">Imagine going here together someday. &#9992;&#65039;&#10084;&#65039;</p>
+        <p class="dest-reward" id="destReward"></p>
+        <button class="btn" id="destBtn" type="button">Let's go together!</button>
+        <button class="link-btn" id="destClose" type="button">Keep exploring</button>
+      </div>
+    </div>
+
+    <div class="trip-progress"><span id="tripCount">0 / 10 places</span><div class="chips" id="destChips"></div></div>
+
+    <div class="scrap" id="scrap">
+      <div class="scrap-plane" aria-hidden="true"></div>
+      <div class="polaroid">
+        <span class="tape t1" aria-hidden="true"></span><span class="tape t2" aria-hidden="true"></span>
+        <img class="pixelated" src="/assets/scenes/la_adventure.jpg" width="1080" height="1920" alt="Berry and Limu with their suitcases, palm trees and the hills of Los Angeles behind them">
+        <p class="polaroid-cap">Berry + Limu, ready to go</p>
+      </div>
+      <div class="stamp" aria-hidden="true">PACK YOUR BAGS<br><small>Next stop: us</small></div>
+      <div class="sticker s-star" id="stk1" aria-hidden="true"></div>
+      <div class="sticker s-heart" id="stk2" aria-hidden="true"></div>
+      <div class="sticker s-star2" id="stk3" aria-hidden="true"></div>
+      <div class="note n1">Pack light.<br>Bring snacks.<br>Hold my hand.</div>
+      <div class="note n2">Someday soon...</div>
+      <div class="scrap-fx" id="scrapFx"></div>
+    </div>
+  </section>
+
+</div>
+
+<script src="/js/mazeData.js"></script>
+<script src="/js/maze.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/cooking.js"></script>
+<script src="/js/adventure.js"></script>
+<script src="/js/gate.js"></script>
+</body>
+</html>

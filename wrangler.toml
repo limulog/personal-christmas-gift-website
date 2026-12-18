@@ -1,0 +1,31 @@
+# LimuLog on Cloudflare (free plan: Workers + Workers Assets + D1)
+name = "limulog"
+main = "src/worker/index.js"
+compatibility_date = "2025-06-01"
+
+# The website (everything in /public) is served as static assets. Only /api/* runs the Worker.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# Persistent database. Run `npm run cf:db:create`, then paste the printed database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "limulog-db"
+database_id = "cb959881-47e3-4301-ba3e-63a749690266"
+migrations_dir = "migrations"
+
+[env.partner]
+name = "limulog-partner"
+
+[env.partner.assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[env.partner.d1_databases]]
+binding = "DB"
+database_name = "limulog-partner-db"
+database_id = "680e58e5-a26c-493f-b2dd-b1844030b4e7"
+migrations_dir = "migrations"

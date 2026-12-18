@@ -1,0 +1,23 @@
+node_modules/
+.env
+database/*.db
+database/*.db-*
+
+node_modules/
+.env
+.env.*
+!.env.example
+
+*.db
+*.sqlite
+*.sqlite3
+
+.DS_Store
+Thumbs.db
+npm-debug.log*
+
+# Cloudflare / migration
+.dev.vars
+.wrangler/
+migration-data.sql
+backups/
